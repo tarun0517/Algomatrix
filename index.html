@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://public-frontend-cos.metadl.com/mgx/img/favicon.png" type="image/png">
+    <title>AgriAI - Agricultural Decision Support</title>
+    <link rel="stylesheet" href="./style.css">
+    <meta name="theme-color" content="#2E7D32">
+    <link rel="manifest" href="./manifest.json">
+</head>
+
+<body>
+    <!-- Back Button (Hidden by default) -->
+    <div id="backButton" class="back-button hidden">
+        <button onclick="navigateBack()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19 12H5M12 19L5 12L12 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Back
+        </button>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <h1>🌱 AgriAI</h1>
+                <span class="brand">Team Algomatrix</span>
+            </div>
+            <div class="language-selector">
+                <select id="languageSelect" onchange="changeLanguage(this.value)">
+                    <option value="en">English</option>
+                    <option value="hi">हिंदी</option>
+                    <option value="es">Español</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Home Screen -->
+        <div id="homeScreen" class="screen active">
+            <div class="welcome-section">
+                <h2 id="welcomeTitle">Welcome to AgriAI</h2>
+                <p id="welcomeSubtitle">Your AI-powered agricultural decision support system</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card" onclick="showScreen('soilScreen')">
+                    <div class="feature-icon">🌱</div>
+                    <h3 id="soilAnalysisTitle">Soil Analysis</h3>
+                    <p id="soilAnalysisDesc">Check soil properties and get recommendations</p>
+                </div>
+
+                <div class="feature-card" onclick="showScreen('weatherScreen')">
+                    <div class="feature-icon">🌤️</div>
+                    <h3 id="weatherTitle">Weather Forecast</h3>
+                    <p id="weatherDesc">Get weather updates and farming advice</p>
+                </div>
+
+                <div class="feature-card" onclick="showScreen('cropScreen')">
+                    <div class="feature-icon">🌾</div>
+                    <h3 id="cropRecommendationTitle">Crop Recommendations</h3>
+                    <p id="cropRecommendationDesc">AI-powered crop selection guidance</p>
+                </div>
+
+                <div class="feature-card" onclick="showScreen('diseaseScreen')">
+                    <div class="feature-icon">🔍</div>
+                    <h3 id="diseaseDetectionTitle">Disease Detection</h3>
+                    <p id="diseaseDetectionDesc">Identify crop diseases from images</p>
+                </div>
+
+                <div class="feature-card" onclick="showScreen('chatScreen')">
+                    <div class="feature-icon">💬</div>
+                    <h3 id="chatAssistantTitle">Chat Assistant</h3>
+                    <p id="chatAssistantDesc">Ask farming questions to our AI</p>
+                </div>
+
+                <div class="feature-card" onclick="showScreen('marketScreen')">
+                    <div class="feature-icon">📈</div>
+                    <h3 id="marketPricesTitle">Market Prices</h3>
+                    <p id="marketPricesDesc">Real-time crop prices and trends</p>
+                </div>
+            </div>
+
+            <div class="voice-section">
+                <button id="voiceButton" class="voice-button" onclick="startVoiceRecognition()">
+                    <span class="voice-icon">🎤</span>
+                    <span id="voiceButtonText">Voice Assistant</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Soil Analysis Screen -->
+        <div id="soilScreen" class="screen">
+            <div class="screen-header">
+                <h2 id="soilScreenTitle">Soil Analysis</h2>
+            </div>
+
+            <div class="input-section">
+                <div class="input-group">
+                    <label for="locationInput" id="locationLabel">Location:</label>
+                    <input type="text" id="locationInput" placeholder="Enter your location">
+                </div>
+                <button onclick="analyzeSoil()" class="primary-button" id="analyzeSoilBtn">Analyze Soil</button>
+            </div>
+
+            <div id="soilResults" class="results-section hidden">
+                <h3 id="soilResultsTitle">Soil Analysis Results</h3>
+                <div class="soil-metrics">
+                    <div class="metric-card">
+                        <div class="metric-label" id="phLabel">pH Level</div>
+                        <div class="metric-value" id="phValue">-</div>
+                        <div class="metric-status" id="phStatus">-</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label" id="moistureLabel">Moisture</div>
+                        <div class="metric-value" id="moistureValue">-</div>
+                        <div class="metric-status" id="moistureStatus">-</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label" id="nitrogenLabel">Nitrogen</div>
+                        <div class="metric-value" id="nitrogenValue">-</div>
+                        <div class="metric-status" id="nitrogenStatus">-</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label" id="phosphorusLabel">Phosphorus</div>
+                        <div class="metric-value" id="phosphorusValue">-</div>
+                        <div class="metric-status" id="phosphorusStatus">-</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label" id="potassiumLabel">Potassium</div>
+                        <div class="metric-value" id="potassiumValue">-</div>
+                        <div class="metric-status" id="potassiumStatus">-</div>
+                    </div>
+                </div>
+                <div class="recommendations">
+                    <h4 id="recommendationsTitle">Recommendations</h4>
+                    <ul id="soilRecommendations"></ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Weather Screen -->
+        <div id="weatherScreen" class="screen">
+            <div class="screen-header">
+                <h2 id="weatherScreenTitle">Weather Forecast</h2>
+            </div>
+
+            <div class="input-section">
+                <div class="input-group">
+                    <label for="weatherLocationInput" id="weatherLocationLabel">Location:</label>
+                    <input type="text" id="weatherLocationInput" placeholder="Enter location for weather">
+                </div>
+                <button onclick="getWeatherForecast()" class="primary-button" id="getWeatherBtn">Get Weather</button>
+            </div>
+
+            <div id="weatherResults" class="results-section hidden">
+                <div class="current-weather">
+                    <h3 id="currentWeatherTitle">Current Weather</h3>
+                    <div class="weather-card">
+                        <div class="weather-icon" id="currentWeatherIcon">☀️</div>
+                        <div class="weather-info">
+                            <div class="temperature" id="currentTemp">-°C</div>
+                            <div class="weather-desc" id="currentDesc">-</div>
+                            <div class="weather-details">
+                                <span id="humidityText">Humidity: <span id="currentHumidity">-%</span></span>
+                                <span id="windText">Wind: <span id="currentWind">- km/h</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="forecast-section">
+                    <h3 id="forecastTitle">5-Day Forecast</h3>
+                    <div id="forecastContainer" class="forecast-container"></div>
+                </div>
+
+                <div class="farming-advice">
+                    <h4 id="farmingAdviceTitle">Farming Advice</h4>
+                    <ul id="weatherAdvice"></ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Crop Recommendations Screen -->
+        <div id="cropScreen" class="screen">
+            <div class="screen-header">
+                <h2 id="cropScreenTitle">Crop Recommendations</h2>
+            </div>
+
+            <div class="input-section">
+                <div class="input-group">
+                    <label for="cropLocationInput" id="cropLocationLabel">Location:</label>
+                    <input type="text" id="cropLocationInput" placeholder="Enter your location">
+                </div>
+                <div class="input-group">
+                    <label for="seasonSelect" id="seasonLabel">Season:</label>
+                    <select id="seasonSelect">
+                        <option value="spring" id="springOption">Spring</option>
+                        <option value="summer" id="summerOption">Summer</option>
+                        <option value="monsoon" id="monsoonOption">Monsoon</option>
+                        <option value="winter" id="winterOption">Winter</option>
+                    </select>
+                </div>
+                <button onclick="getCropRecommendations()" class="primary-button" id="getCropRecommendationsBtn">Get Recommendations</button>
+            </div>
+
+            <div id="cropResults" class="results-section hidden">
+                <h3 id="cropResultsTitle">Recommended Crops</h3>
+                <div id="cropRecommendations" class="crop-recommendations"></div>
+            </div>
+        </div>
+
+        <!-- Disease Detection Screen -->
+        <div id="diseaseScreen" class="screen">
+            <div class="screen-header">
+                <h2 id="diseaseScreenTitle">Disease Detection</h2>
+            </div>
+
+            <div class="upload-section">
+                <div class="upload-area" id="uploadArea" ondrop="handleDrop(event)" ondragover="handleDragOver(event)">
+                    <div class="upload-icon">📷</div>
+                    <p id="uploadText">Drag & drop an image or click to select</p>
+                    <input type="file" id="imageInput" accept="image/*" onchange="handleImageUpload(event)" style="display: none;">
+                    <button onclick="document.getElementById('imageInput').click()" class="secondary-button" id="selectImageBtn">Select Image</button>
+                </div>
+            </div>
+
+            <div id="diseaseResults" class="results-section hidden">
+                <div class="uploaded-image">
+                    <img id="uploadedImage" src="" alt="Uploaded crop image">
+                </div>
+                <div class="disease-analysis">
+                    <h3 id="diseaseAnalysisTitle">Analysis Results</h3>
+                    <div class="disease-info">
+                        <div class="disease-name" id="diseaseName">-</div>
+                        <div class="confidence-score" id="confidenceScore">-</div>
+                        <div class="disease-description" id="diseaseDescription">-</div>
+                    </div>
+                    <div class="treatment-recommendations">
+                        <h4 id="treatmentTitle">Treatment Recommendations</h4>
+                        <ul id="treatmentList"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Assistant Screen -->
+        <div id="chatScreen" class="screen">
+            <div class="screen-header">
+                <h2 id="chatScreenTitle">Chat Assistant</h2>
+            </div>
+
+            <div class="chat-container">
+                <div id="chatMessages" class="chat-messages">
+                    <div class="message bot-message">
+                        <div class="message-content" id="welcomeChatMessage">
+                            Hello! I'm your AI farming assistant. Ask me anything about agriculture, crops, or farming techniques.
+                        </div>
+                    </div>
+                </div>
+                <div class="chat-input-section">
+                    <input type="text" id="chatInput" placeholder="Type your question..." onkeypress="handleChatKeyPress(event)">
+                    <button onclick="sendChatMessage()" class="send-button" id="sendChatBtn">Send</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Market Prices Screen -->
+        <div id="marketScreen" class="screen">
+            <div class="screen-header">
+                <h2 id="marketScreenTitle">Market Prices</h2>
+            </div>
+
+            <div class="input-section">
+                <div class="input-group">
+                    <label for="marketLocationInput" id="marketLocationLabel">Market Location:</label>
+                    <input type="text" id="marketLocationInput" placeholder="Enter market location">
+                </div>
+                <button onclick="getMarketPrices()" class="primary-button" id="getMarketPricesBtn">Get Prices</button>
+            </div>
+
+            <div id="marketResults" class="results-section hidden">
+                <h3 id="marketResultsTitle">Current Market Prices</h3>
+                <div id="priceList" class="price-list"></div>
+                
+                <div class="market-insights">
+                    <h4 id="marketInsightsTitle">Market Insights</h4>
+                    <ul id="marketInsightsList"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="loading-spinner"></div>
+        <p id="loadingText">Processing...</p>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+
+</html>
